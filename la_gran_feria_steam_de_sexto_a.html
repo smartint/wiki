@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>La gran feria STEAM de sexto A</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:18px;color:#111}
+    h1{margin:0 0 10px}
+    .lectura-wiki .wikiWord{cursor:pointer;border-radius:4px;padding:0 2px;transition:background .15s}
+    .lectura-wiki .wikiWord:hover{background:rgba(0,0,0,.10)}
+    .nota{margin-top:12px;color:#555;font-size:.95rem}
+    #wikiModal{position:fixed;inset:0;display:none;z-index:999999;align-items:center;justify-content:center}
+    #wikiModal.is-open{display:flex}
+    .backdrop{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+    .panel{position:relative;z-index:1;width:min(820px,calc(100vw - 24px));max-height:min(78vh,900px);background:#fff;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:flex;flex-direction:column}
+    .panel-header{display:flex;align-items:flex-start;justify-content:space-between;padding:16px 16px 0;flex-shrink:0}
+    .panel-body{overflow:auto;padding:0 16px 16px;flex:1}
+    .close{border:0;background:transparent;font-size:28px;line-height:1;cursor:pointer;padding:0 0 0 8px;flex-shrink:0}
+    h3{margin:0 0 6px;font-size:1.25rem}
+    .desc{color:#555;margin-bottom:12px}
+    .extract{line-height:1.55}
+    .source{margin-top:10px;font-size:.92rem;color:#666}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .btn{border:0;border-radius:10px;padding:10px 12px;cursor:pointer;background:#22c55e;color:#062a12;font-weight:700;font-size:1rem}
+    .btn.secondary{background:#f3f4f6;color:#111;font-weight:600}
+    .error{padding:10px 12px;border-radius:10px;background:#fee2e2;color:#7f1d1d}
+  </style>
+</head>
+<body>
+  <div class="lectura-wiki" data-wiki-lang="es">
+    <h1 id="tituloLectura"></h1>
+    <div id="contenedorLectura"></div>
+    <div class="nota">Haz clic en una palabra para ver su definición en Wikipedia.</div>
+  </div>
+  <div id="wikiModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="backdrop" data-close="1"></div>
+    <div class="panel">
+      <div class="panel-header">
+        <h3 id="mTitle">Definición</h3>
+        <button class="close" aria-label="Cerrar" data-close="1">×</button>
+      </div>
+      <div class="panel-body">
+        <div class="desc" id="mDesc"></div>
+        <div class="extract" id="mContent"></div>
+        <div class="actions" id="mActions"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var TITULO="La gran feria STEAM de sexto A";
+    var LECTURA="Relato 20: La gran feria STEAM de sexto A\nExperiencia STEAM:\nOrganización de una feria escolar para compartir con las familias, otros cursos y profesorado los proyectos STEAM realizados durante el año. Cada grupo diseña un stand o presentación interactiva con sus mejores trabajos: maquetas, experimentos, robots, vídeos, pósters o demostraciones. La experiencia fomenta el pensamiento integrador, la comunicación, la creatividad y el orgullo por el aprendizaje.\n\nRelato:\n\nDesde las ocho de la mañana, el CEIP Santa Bárbara no parecía un cole… parecía una mezcla entre museo, laboratorio, parque de atracciones y teatro de ciencia.\n\nLos pasillos estaban decorados con pancartas de colores, carteles con fórmulas, robots saludando con voz metálica y maquetas de ciudades futuristas iluminadas con luces LED. En la entrada, un cartel gigante decía:\n\n“¡Bienvenidos a la Gran Feria STEAM de 6°A!”\nLa Profe Clara, con su camiseta que decía “Hazlo raro, hazlo tuyo, hazlo con ciencia”, sonreía con emoción. Después de meses de ideas, pruebas, errores, risas y descubrimientos… había llegado el gran día.\n\n—Hoy no hay clase —anunció—. Hoy compartimos lo que somos capaces de hacer.\n\nZokete apareció con un sombrero de mago, una capa y una etiqueta que decía “Guía Intergaláctico del Recorrido STEAM”.\n\n—¿Quién quiere conocer el futuro?\n\n—Solo si no explota nada —dijo Valeria, acomodando un cartel junto a su maqueta de ciudad sostenible.\n\n—Todo está bajo control —respondió Zokete—. Más o menos.\n\nEl recorrido comenzó.\n\nStand 1: El Puente de Espaguetis\nUna estructura de pasta soportaba una pesa de un kilo. Nora explicaba con precisión los triángulos internos. Lucas grababa todo para el vídeo de cierre. Zokete repetía:\n—\"Este puente aguantó más que yo en Educación Física.\"\n\nStand 2: Código secreto en Scratch\nUna tablet mostraba un videojuego donde, si resolvías un acertijo matemático, aparecía un dragón que te daba la pista final. Valeria guiaba a los visitantes. Unai, el asesor del CEP, también pasaba por allí, orgulloso.\n\nStand 3: Robozok 2.0\nEl robot saludaba a quien pasaba:\n—“Hola. Soy Robozok. No hago deberes, pero bailo salsa.”\nY, efectivamente, bailaba.\n\nStand 4: El huerto hidropónico\nBotellas colgantes con plantas, luces y tubos. Nora explicaba cómo crecían sin tierra. Un cartel decía: “Sí, esta lechuga tiene más futuro que muchos políticos.”\n\nStand 5: Frutarmónica interactiva\nUna banana sonaba a \"do\". Una manzana a \"mi\". Un tomate cantaba la voz de Zokete diciendo “¡Buen provecho!” Los pequeños de primero no paraban de tocar y reír.\n\nStand 6: Escape Room Matemático\nLos visitantes entraban a una mini sala con enigmas, candados y pistas escondidas. Al resolverlo todo, se encendía una luz y sonaba una grabación de Clara:\n—“¡Eres oficialmente parte del Escuadrón M!”\n\nY así, uno por uno, todos los proyectos del curso estaban allí:\n\nEl mural con realidad aumentada.\n\nLa obra de teatro holográfica.\n\nLos experimentos con tinta invisible.\n\nEl simulador del efecto invernadero.\n\nY, por supuesto, Sabelotodo 3000, que ahora respondía solo a preguntas sobre recetas de cocina… por seguridad.\n\nFinal del día\n\nPadres, madres, profes y alumnos de otros cursos aplaudieron. Clara reunió a 6°A en un círculo.\n\n—Hoy habéis demostrado que aprender es crear. Que la ciencia, la tecnología, el arte, las matemáticas y la ingeniería no son solo asignaturas… son herramientas para entender el mundo y transformarlo.\n\nValeria tenía lágrimas en los ojos.\n\n—Es como si todo lo que hicimos tuviera sentido.\n\nNora asintió.\n—Porque ya no lo guardamos para nosotras. Ahora lo compartimos.\n\nLucas añadió:\n—Y porque hicimos cosas que antes no creíamos posibles.\n\nZokete, quitándose el sombrero, dijo:\n\n—Y porque aprendimos sin darnos cuenta. Con errores, risas... ¡y un robot que baila salsa!\n\nClara rió.\n\n—Ese es el mejor resumen. Aprender puede ser difícil. Pero también puede ser emocionante, inesperado… y muy divertido.\n\nY entonces, alguien encendió un proyector en la pared. Allí apareció un vídeo que Lucas había montado en secreto: una recopilación de todos los momentos del año. Risas, ensayos, construcciones, explosiones controladas, Zokete disfrazado de cabra, Clara explicando con pasión, la biblioteca llena de pistas, la maqueta de cartón iluminada como una ciudad de estrellas...\n\nAl final, el vídeo decía:\n\n“6°A – Promoción STEAM 2025:\nCuando el aprendizaje se convierte en aventura.”\nAplausos. Abrazos. Sonrisas.\n\nY en medio del ruido, Clara murmuró:\n\n—Gracias por hacer de este curso... algo que nunca olvidaré.\n\nY todos supieron, sin necesidad de experimentos, que el proyecto más importante que habían creado… eran ellos mismos.";
+    var LANG="es";
+    document.getElementById('tituloLectura').textContent = TITULO || '';
+    (function(){
+      var cont = document.getElementById('contenedorLectura');
+      var bloques = String(LECTURA || '').trim().split(/\n{2,}/);
+      bloques.forEach(function(b){
+        var p = document.createElement('p');
+        b.split(/\n/).forEach(function(line, i){
+          if(i > 0) p.appendChild(document.createElement('br'));
+          p.appendChild(document.createTextNode(line));
+        });
+        cont.appendChild(p);
+      });
+    })();
+    function wikiUrl(lang,t){ return 'https://'+lang+'.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t); }
+    var cache = Object.create(null);
+    function getSummary(lang,term){
+      var key = lang+'::'+term.toLowerCase();
+      if(cache[key]) return Promise.resolve(cache[key]);
+      return fetch(wikiUrl(lang,term),{credentials:'omit'})
+        .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+        .then(function(d){ cache[key]=d; return d; });
+    }
+    var modal    = document.getElementById('wikiModal');
+    var mTitle   = document.getElementById('mTitle');
+    var mDesc    = document.getElementById('mDesc');
+    var mContent = document.getElementById('mContent');
+    var mActions = document.getElementById('mActions');
+    function hideModal(){
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden','true');
+    }
+    function showModal(obj){
+      mTitle.textContent = obj.title || 'Definición';
+      mDesc.textContent  = obj.desc  || '';
+      mContent.innerHTML = obj.html  || '';
+      mActions.innerHTML = '';
+      var b1 = document.createElement('button');
+      b1.className   = 'btn';
+      b1.textContent = 'Abrir artículo';
+      b1.onclick = function(){ window.open(obj.url,'_blank'); };
+      var b2 = document.createElement('button');
+      b2.className   = 'btn secondary';
+      b2.textContent = 'Cerrar';
+      b2.onclick = hideModal;
+      mActions.appendChild(b1);
+      mActions.appendChild(b2);
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden','false');
+      b2.focus();
+    }
+    modal.addEventListener('click',function(e){
+      if(e.target && e.target.dataset && e.target.dataset.close) hideModal();
+    });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape' && modal.classList.contains('is-open')) hideModal();
+    });
+    function normalizeWord(raw){
+      return String(raw)
+        .replace(/^[\u00a1\u00bf\u201c\u201d\u201e\u2018\u2019\u0027\u0022()\[\]{}<>.,;:!?\-]+/g,'')
+        .replace(/[\u00a1\u00bf\u201c\u201d\u201e\u2018\u2019\u0027\u0022()\[\]{}<>.,;:!?\-]+$/g,'')
+        .trim();
+    }
+    function wrapWords(container){
+      if(container.dataset.wikiReady==='1') return;
+      container.dataset.wikiReady='1';
+      var walker = document.createTreeWalker(
+        container, NodeFilter.SHOW_TEXT,
+        { acceptNode: function(node){
+            if(!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            var p = node.parentElement;
+            if(!p) return NodeFilter.FILTER_REJECT;
+            if(p.closest && p.closest('a,button,script,style,textarea,code,pre')) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        }
+      );
+      var nodes = [];
+      while(walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function(node){
+        var parts = node.nodeValue.split(/(\s+)/);
+        var frag  = document.createDocumentFragment();
+        parts.forEach(function(part){
+          if(!part.trim()){ frag.appendChild(document.createTextNode(part)); return; }
+          var clean = normalizeWord(part);
+          if(!clean || clean.length<=2){ frag.appendChild(document.createTextNode(part)); return; }
+          var span = document.createElement('span');
+          span.className    = 'wikiWord';
+          span.dataset.term = clean;
+          span.textContent  = part;
+          frag.appendChild(span);
+        });
+        node.parentNode.replaceChild(frag,node);
+      });
+    }
+    function openDefinition(container,term){
+      var lang = (container.dataset.wikiLang || LANG || 'es').toLowerCase();
+      var defaultUrl = 'https://'+lang+'.wikipedia.org/wiki/'+encodeURIComponent(term);
+      showModal({title:term, desc:'Buscando en Wikipedia…', html:'<em>Cargando…</em>', url:defaultUrl});
+      getSummary(lang,term).then(function(data){
+        var title = data.title || term;
+        var desc  = data.description || '';
+        var url   = (data.content_urls && data.content_urls.desktop && data.content_urls.desktop.page) || defaultUrl;
+        var extract = data.extract_html ||
+          (data.extract
+            ? '<p>'+String(data.extract).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</p>'
+            : '<p>No se encontró resumen.</p>');
+        showModal({title:title, desc:desc, html:extract, url:url});
+        var srcDiv = document.createElement('div');
+        srcDiv.className = 'source';
+        var a = document.createElement('a');
+        a.href = url; a.target='_blank'; a.rel='noopener'; a.textContent='Wikipedia';
+        srcDiv.appendChild(document.createTextNode('Fuente: '));
+        srcDiv.appendChild(a);
+        mContent.appendChild(srcDiv);
+      }).catch(function(){
+        showModal({title:term, desc:'', html:'<div class="error">No se pudo obtener información. Prueba otra palabra.</div>', url:defaultUrl});
+      });
+    }
+    var container = document.querySelector('.lectura-wiki');
+    if(container){
+      wrapWords(container);
+      container.addEventListener('click',function(e){
+        var t = e.target;
+        if(!t || !t.classList || !t.classList.contains('wikiWord')) return;
+        var term = t.dataset.term || normalizeWord(t.textContent||'');
+        if(term) openDefinition(container,term);
+      });
+    }
+  })();
+  </script>
+</body>
+</html>
